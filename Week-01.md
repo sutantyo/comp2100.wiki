@@ -1,6 +1,9 @@
+## Connecting to the UNIX server
+
+If you are using a Mac, DO NOT USE PUTTY (contrary to the lab instructions). If you're using Windows 10 Anniversary, I would recommend installing Ubuntu ([check out this guide for example](https://www.omgubuntu.co.uk/2016/08/enable-bash-windows-10-anniversary-update)).
+
 ## C programming
 
-## 
 
 
 
@@ -20,7 +23,7 @@ If you are using a mac or a linux, then type the following: [generating your ssh
 
 The steps are as follows:
 
-1. Generate ssh key pair. You can leave the passphrase empty, otherwise you'll get asked for it every time you use  the key
+1. Generate ssh key pair. You can leave the passphrase empty, otherwise you'll get asked for it every time you use  the key (it's up to you, choose between security vs convenience)
     ```
     $ ssh-keygen -t rsa
     Generating public/private rsa key pair.
@@ -47,7 +50,7 @@ The steps are as follows:
     then open the file `authorized_keys`, open your public key file, and copy and paste the contents there.
 3. Now back on your computer, add the key to your keychain:
     ```
-    ssh-
+    ssh-add <your private key file>
     ```
     You should be able to connect to ash using
     ```

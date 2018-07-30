@@ -10,6 +10,8 @@
 
 ### connecting to ash using public key
 
+Here is something a bit advanced.
+
 You can connect to the UNIX server without entering your password every time if you set up a public/private key pair. It's a simple example of public-key cryptography in action, if you have heard of it: you put your public key on the server, and the server will let you connect if you can show the corresponding private key. 
 
 If you are using PuTTy, I'm sorry, I don't know a fast way to do this, but you follow the instructions here: [setting up ssh key on windows](https://www.ssh.com/ssh/putty/windows/puttygen)
@@ -18,8 +20,36 @@ If you are using a mac or a linux, then type the following: [generating your ssh
 
 The steps are as follows:
 
-1. Generate ssh key pair:
+1. Generate ssh key pair. You can leave the passphrase empty, otherwise you'll get asked for it every time you use  the key
     ```
-    ssh-keygen
+    $ ssh-keygen -t rsa
+    Generating public/private rsa key pair.
+    Enter file in which to save the key (default filename):
+    Enter passphrase (empty for no passphrase):
+    Enter same passphrase again:
     ```
-2. Test
+    Be careful not to overwrite any existing file, in case you need it. The default file name is going to be 
+    `id_rsa`, inside your `.ssh` directory.
+    If you called the file `filename`, then two files will be generated: `filename` and `filename.pub`. 
+    Obviously the second file is the public key.
+2. Now we need to set up things server-side. Connect to ash, then create a .ssh directory (if it's not already there):
+    ```
+    cd ~
+    mkdir .ssh
+    chmod 700 .ssh
+    ```
+    (you will learn what chmod does in the coming weeks.)
+    ```
+    cd ~/.ssh
+    touch authorized_keys
+    chmod 600 authorized_keys
+    ```
+    then open the file `authorized_keys`, open your public key file, and copy and paste the contents there.
+3. Now back on your computer, add the key to your keychain:
+    ```
+    ssh-
+    ```
+    You should be able to connect to ash using
+    ```
+    ssh username@ash.science.mq.edu.au
+    ```

@@ -30,6 +30,8 @@ grep
 input/output redirection (< , >) and pipe ( | )
 ```
 
+You can also use http://overthewire.org/wargames/bandit/ for extra UNIX exercise
+
 ## Writing your C code
 
 I personally prefer to just write things on the server, since you won't be writing large files (or multiple files). However, you can also use WinSCP (Windows) or Cyberduck (Mac). I use Transmit on Mac ($45 though!). So these are are what you call SFTP clients, i.e. transferring files using SSH. 

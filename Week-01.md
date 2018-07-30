@@ -10,7 +10,7 @@
 
 ### connecting to ash using public key
 
-Here is something a bit advanced.
+Here is something a bit more advanced.
 
 You can connect to the UNIX server without entering your password every time if you set up a public/private key pair. It's a simple example of public-key cryptography in action, if you have heard of it: you put your public key on the server, and the server will let you connect if you can show the corresponding private key. 
 

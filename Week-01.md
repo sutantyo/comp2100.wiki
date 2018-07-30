@@ -8,20 +8,20 @@ The workshop notes recommend that you follow the tutorial on http://www.ee.surre
 
 Here are the basic commands that I think you should master:
 ```
-cd
-cd .
-cd ..
-cd ~
-ls 
-pwd
-whoami 
-man
-mv
-cp
-mkdir
-rmdir
-cat
-```
+cd dir     -- go to directory dir
+cd .       -- go to current directory (i.e. useless)
+cd ..      -- go up one directory
+cd ~       -- go to home directory
+ls         -- list files
+pwd        -- print (show) working directory
+whoami     -- who you are
+man        -- open manual
+mv         -- move a file
+cp         -- copy a file
+mkdir      -- make a directory
+rmdir      -- remove a directory
+cat        -- output a (hopefully text) file
+```  
 
 Here are some harder ones for later:
 ```

@@ -4,11 +4,11 @@ If you are using a Mac, DO NOT USE PUTTY (contrary to the lab instructions). If 
 
 ## UNIX commands
 
-The workshop notes recommend that you follow the tutorial on http://www.ee.surrey.ac.uk/Teaching/Unix/.
+The workshop notes recommend that you follow the tutorial on [http://www.ee.surrey.ac.uk/Teaching/Unix/](http://www.ee.surrey.ac.uk/Teaching/Unix/) (and you probably should).
 
 Here are the basic commands that I think you should master:
 ```
-cd dir     -- go to directory dir
+cd dirname -- go to directory dirname
 cd .       -- go to current directory (i.e. useless)
 cd ..      -- go up one directory
 cd ~       -- go to home directory

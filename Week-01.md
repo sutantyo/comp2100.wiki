@@ -2,14 +2,71 @@
 
 If you are using a Mac, DO NOT USE PUTTY (contrary to the lab instructions). If you're using Windows 10 Anniversary, I would recommend installing Ubuntu ([check out this guide for example](https://www.omgubuntu.co.uk/2016/08/enable-bash-windows-10-anniversary-update)).
 
-## C programming
+## UNIX commands
 
+The workshop notes recommend that you follow the tutorial on http://www.ee.surrey.ac.uk/Teaching/Unix/.
 
+Here are the basic commands that I think you should master:
+```
+cd
+cd .
+cd ..
+cd ~
+ls 
+pwd
+whoami 
+man
+mv
+cp
+mkdir
+rmdir
+cat
+```
 
+Here are some harder ones for later:
+```
+find 
+grep
+input/output redirection (< , >) and pipe ( | )
+```
 
+## Writing your C code
 
+I personally prefer to just write things on the server, since you won't be writing large files (or multiple files). However, you can also use WinSCP (Windows) or Cyberduck (Mac). I use Transmit on Mac ($45 though!). So these are are what you call SFTP clients, i.e. transferring files using SSH. 
+
+If you want to work directly on the server, you can use nano or pico, or if you're actually going to be a programmer, learn vim (see extra notes below).
 
 ## Extra notes
+
+### vim
+
+To edit a file, I recommend learning vim, but it does have a steep learning curve. I wrote a set of slides here: https://slides.com/sutantyo/vim#/ with all the commands that I used (it's actually not a lot). 
+```
+esc and i (to switch modes)
+h,j,k,l (movements)
+:q (to quit)
+:w (to write)
+:wq (to write then quit)
+% (move cursor to corresponding bracket)
+dd (delete line)
+yy (copy line)
+p (paste whatever is i the buffer)
+gg (go to first line, see below)
+
+u undo
+ctrl+r redo
+
+o and O (insert line after/before current line)
+^ or 0 (go to start of line)
+$ (go to end of line)
+
+You can combine numbers with a command to repeat the command multiple times, 
+e.g. 5gg would go to line 5, and 3dd would delete 3 lines. 
+
+/ followed by a string will search for that string, 
+e.g /sam searches for sam in the document. You can also use regex 
+(which makes vim very powerful).
+```
 
 ### connecting to ash using public key
 

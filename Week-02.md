@@ -1,4 +1,4 @@
-## printf conversions
+### printf conversions
 
 ```
 d, i    - int; signed decimal notation
@@ -10,3 +10,7 @@ s       - char*
 e, E    - double (see K&R Appendix B1.2)
 g, G    - double (see K&R Appendix B1.2)
 ```
+### bit fields in C
+
+Easy to understand reading for Q3(d):
+https://www.geeksforgeeks.org/bit-fields-c/

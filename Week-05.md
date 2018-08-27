@@ -14,3 +14,6 @@ The above picture was taken from: https://thebittheories.com/little-endian-vs-bi
 
 ### Little Endian 
 ![Little Endian](https://i.imgur.com/dMLQeof.png)
+
+So, if Big Endian feels more natural, why would you use Little Endian?
+

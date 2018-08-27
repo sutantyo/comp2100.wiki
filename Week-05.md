@@ -10,7 +10,7 @@ Big endian system is the more natural one, because we write things left to right
 The above picture was taken from: https://thebittheories.com/little-endian-vs-big-endian-b4046c63e1f2, which contains a nice description of big vs little endian. More importantly, it gave me the idea to do the following two pictures:
 
 ### Big Endian
-![Big Endian](https://i.imgur.com/dMLQeof.png)
+![Big Endian](https://i.imgur.com/l5Q718s.png)
 
 ### Little Endian 
 ![Little Endian](https://i.imgur.com/dMLQeof.png)

@@ -9,10 +9,12 @@ You should also arm yourself with a gdb cheat sheet, like this one: https://dark
 To play around 
 
 
-To export a window to another terminal (putty window): open up another ssh connection to the server, then type `tty` to get the terminal number (you will see something like `/dev/pts/7`). 
+To export a window to another terminal (putty window): open up another ssh connection to the server, then type `tty` to get the terminal number (you will see something like `/dev/pts/7`), then from gdb, type:
 ```
-dashboard source -output /dev/ttys001
+dashboard assembly -output /dev/ttys001
 ```
+You can type `dashboard assembly -style context 20` to increase the number of lines you see.
+
 The available modules are assembly, history, memory, registers, source, stack, threads, and expressions. You probably will only care about assembly, registers, and source (for now).
 
 ```

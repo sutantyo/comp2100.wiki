@@ -1,3 +1,19 @@
+## gdb
+
+You are going to learn what gdb is in the coming weeks, but since we are not doing anything much this week, I thought I get you started. I strongly recommend that you use [gdb dashboard](https://github.com/cyrus-and/gdb-dashboard), which can be installed by just changing your gdbinit file:
+```
+wget -P ~ git.io/.gdbinit
+```
+You should also arm yourself with a gdb cheat sheet, like this one: https://darkdust.net/files/GDB%20Cheat%20Sheet.pdf
+
+To play around 
+
+
+To export a window to another terminal (putty window): open up another ssh connection to the server, then type `tty` to get the terminal number (you will see something like `/dev/pts/7`). 
+```
+dashboard -output /dev/ttys001
+```
+
 ```
 #include <stdio.h>
 #include <stdlib.h>

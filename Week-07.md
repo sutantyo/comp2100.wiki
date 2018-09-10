@@ -11,7 +11,7 @@ To play around
 
 To export a window to another terminal (putty window): open up another ssh connection to the server, then type `tty` to get the terminal number (you will see something like `/dev/pts/7`). 
 ```
-dashboard -output /dev/ttys001
+dashboard source -output /dev/ttys001
 ```
 
 ```

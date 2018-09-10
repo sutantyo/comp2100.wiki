@@ -13,6 +13,7 @@ To export a window to another terminal (putty window): open up another ssh conne
 ```
 dashboard source -output /dev/ttys001
 ```
+The available modules are assembly, history, memory, registers, source, stack, threads, and expressions. You probably will only care about assembly, registers, and source (for now).
 
 ```
 #include <stdio.h>

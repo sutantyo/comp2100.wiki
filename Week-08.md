@@ -44,8 +44,9 @@ movsbw, movsbl, movsbq, movswl, movswq, movslq
 
 Rules:
 * cannot move from memory to memory
-* `movq` can only have 32-bit immediate source operand (which is then sign extended to 64-bit for the destination). To have 64-bit immediate value, you need to use `movabsq`. 
-*`movl` is unique: it sets the high-order 4 bytes of the register to 0.
+* `movq` can only have 32-bit immediate source operand (which is then sign extended to 64-bit for the destination). To have 64-bit immediate value, you need to use `movabsq`
+
+*`movl` is unique: it sets the high-order 4 bytes of the register to 0
 
 
 

@@ -1,5 +1,7 @@
 ## Memory and registers
 
+Data types sizes: `b, w, l, q` (1,2,4,8 bytes). `s` for 4-byte float, `l` for 8-byte double. 
+
 x86-64 CPU contains 16 general-purpose registers, each storing 64-bit values. 
 ```
 %al   -> %ax   -> %eax  -> %rax  (return value)
@@ -27,4 +29,23 @@ Operands of an assembly operation are the source values (constant, register, mem
 
 The most general form for addressing memory is `Imm(r_b,r_i,s)`, where the effective address is 
 then computed as `Imm + R[r_b] + R[r_i] * s`.
+
+### Mov
+
+```
+movb
+movw
+movl
+movq
+movabsq
+movzbw, movzbl, movzbq, movzwl, movzwq, movzlq
+movsbw, movsbl, movsbq, movswl, movswq, movslq
+```
+
+Rules:
+* cannot move from memory to memory
+* `movq` can only have 32-bit immediate source operand (which is then sign extended to 64-bit for the destination). To have 64-bit immediate value, you need to use `movabsq`. 
+*`movl` is unique: it sets the high-order 4 bytes of the register to 0.
+
+
 

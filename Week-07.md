@@ -18,7 +18,7 @@ I'm going to demonstrate a few things you can do during the tutorial.
 
 To export a window to another terminal (putty window): open up another ssh connection to the server, then type `tty` to get the terminal number (you will see something like `/dev/pts/7`), then from gdb, type:
 ```
-dashboard assembly -output /dev/ttys001
+dashboard assembly -output /dev/pts/7
 ```
 You can type `dashboard assembly -style context 20` to increase the number of lines you see.
 

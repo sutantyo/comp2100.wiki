@@ -9,9 +9,7 @@ The workshop notes are on iLearn ([link](https://ilearn.mq.edu.au/pluginfile.php
 
 ## Connecting to the UNIX server
 
-If you are using a Mac, DO NOT USE PUTTY as instructed in the workshop notes. Instead, there is a document under Section 2: Lab (Practical) Assignment Support Notes. There are two documents, ["Comp202 from Windows"](https://ilearn.mq.edu.au/pluginfile.php/5737967/mod_resource/content/2/COMP202%20from%20Windows.pdf) and ["Comp202 from Mac OSX"](https://ilearn.mq.edu.au/pluginfile.php/5737968/mod_resource/content/2/COMP202%20from%20Mac%20OSX.pdf).
-
- open up the `terminal` app  call `ssh` from there.. If you're using Windows 10 Anniversary, I would recommend installing Ubuntu ([check out this guide for example](https://www.omgubuntu.co.uk/2016/08/enable-bash-windows-10-anniversary-update)).
+If you are using a Mac, DO NOT USE PUTTY as instructed in the workshop notes. Instead, there is a document under Section 2: Lab (Practical) Assignment Support Notes. There are two documents, ["Comp202 from Windows"](https://ilearn.mq.edu.au/pluginfile.php/5737967/mod_resource/content/2/COMP202%20from%20Windows.pdf) and ["Comp202 from Mac OSX"](https://ilearn.mq.edu.au/pluginfile.php/5737968/mod_resource/content/2/COMP202%20from%20Mac%20OSX.pdf) which you can follow.
 
 ## UNIX commands
 
@@ -41,22 +39,26 @@ grep
 input/output redirection (< , >) and pipe ( | )
 ```
 
-You can also use http://overthewire.org/wargames/bandit/ for extra UNIX exercise
+I also highly recommend http://overthewire.org/wargames/bandit/ for a fun UNIX exercise
 
 ## Writing your C code
 
-I personally prefer to just write things on the server, since you won't be writing large files (or multiple files). However, you can also use WinSCP (Windows) or Cyberduck (Mac). I use Transmit on Mac ($45 though!). So these are are what you call SFTP clients, i.e. transferring files using SSH. 
+I personally prefer to just connect to the server and work directly there. However, you have the option of using what is called an SFTP clients. These clients will connect to the UNIX server and then open it up as a folder (I will demonstrate this in class). You can then access the files from your local OS, e.g. use whatever text editor you are used to, and the client should update the file if you make any changes.
 
-If you want to work directly on the server, you can use nano or pico, or if you're actually going to be a programmer, learn vim (see extra notes below).
+For Windows you can use WinSCP and for Mac you can use Cyberduck. I personally use Transmit, but I think it's a pay-app now (it used to be free for students). Note that you still need to connect to the UNIX server in order to compile and run your program. 
+
+If you want to work directly on the server, you can use `nano` or `pico` as a text editor. I personally use a text editor called `vim`, which is very useful if you want to be a programmer. I have some notes about `vim` below. 
 
 ## Extra notes
 
 ### vim
 
-To edit a file, I recommend learning vim, but it does have a steep learning curve. I wrote a set of slides here: https://slides.com/sutantyo/vim#/ with all the commands that I used (it's actually not a lot). 
+To edit a file on the server, I strongly recommend learning vim since I think it is a great text editor. However, it does have a steep learning curve. I wrote a set of slides here: https://slides.com/sutantyo/vim#/ with all the commands that I used (it's actually not a lot), and would be happy to talk about it if you are interested.
+
+Here are the basic commands that you need to master:
 ```
 esc and i (to switch modes)
-h,j,k,l (movements)
+h,j,k,l (movements) - imho the HARDEST part of learning vim
 :q (to quit)
 :w (to write)
 :wq (to write then quit)
@@ -81,19 +83,19 @@ e.g /sam searches for sam in the document. You can also use regex
 (which makes vim very powerful).
 ```
 
-### connecting to ash using public key
+### Connecting to ash using public key
 
 Here is something a bit more advanced.
 
-You can connect to the UNIX server without entering your password every time if you set up a public/private key pair. It's a simple example of public-key cryptography in action, if you have heard of it: you put your public key on the server, and the server will let you connect if you can show the corresponding private key. 
+You can connect to the UNIX server without entering your password if you set up a public/private key pair. If you have heard of public-key cryptography, then this here is exactly that: you put your public key on the server, and later on the server will let you connect only if you can show the corresponding private key. 
 
 If you are using PuTTy, I'm sorry, I don't know a fast way to do this, but you can follow the instructions here: [setting up ssh key on windows](https://www.ssh.com/ssh/putty/windows/puttygen)
 
-If you are using a mac or a linux, then type the following: [generating your ssh key](https://docs.joyent.com/public-cloud/getting-started/ssh-keys/generating-an-ssh-key-manually/manually-generating-your-ssh-key-in-mac-os-x)
+If you are using a mac or a linux, then we will use the following guide: [generating your ssh key](https://docs.joyent.com/public-cloud/getting-started/ssh-keys/generating-an-ssh-key-manually/manually-generating-your-ssh-key-in-mac-os-x)
 
 The steps are as follows:
 
-1. Generate ssh key pair. You can leave the passphrase empty, otherwise you'll get asked for it every time you use  the key (it's up to you, choose between security vs convenience)
+1. Generate ssh key pair. You can leave the passphrase empty, otherwise you'll get asked for it every time you use the key (it's up to you, choose between security vs convenience)
     ```
     $ ssh-keygen -t rsa
     Generating public/private rsa key pair.
@@ -105,6 +107,7 @@ The steps are as follows:
     `id_rsa`, inside your `.ssh` directory.
     If you called the file `filename`, then two files will be generated: `filename` and `filename.pub`. 
     Obviously the second file is the public key.
+
 2. Now we need to set up things server-side. Connect to ash, then create a .ssh directory (if it's not already there):
     ```
     cd ~
@@ -118,6 +121,7 @@ The steps are as follows:
     chmod 600 authorized_keys
     ```
     then open the file `authorized_keys`, open your public key file, and copy and paste the contents there.
+
 3. Now back on your computer, add the key to your keychain:
     ```
     ssh-add <your private key file>

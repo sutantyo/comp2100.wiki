@@ -1,6 +1,17 @@
+## Workshop activities:
+
+Objectives:
+1. Connect to the UNIX server (either `ash` or `iceberg`)
+2. Learn basic UNIX commands
+3. Write a basic C program
+
+The workshop notes are on iLearn ([link](https://ilearn.mq.edu.au/mod/resource/view.php?id=5143953)).
+
+[Getting started](https://ilearn.mq.edu.au/mod/resource/view.php?id=5143953))
+
 ## Connecting to the UNIX server
 
-If you are using a Mac, DO NOT USE PUTTY (contrary to the lab instructions). If you're using Windows 10 Anniversary, I would recommend installing Ubuntu ([check out this guide for example](https://www.omgubuntu.co.uk/2016/08/enable-bash-windows-10-anniversary-update)).
+If you are using a Mac, DO NOT USE PUTTY as instructed in the workshop notes. Instead, open up the `terminal` app  call `ssh` from there.. If you're using Windows 10 Anniversary, I would recommend installing Ubuntu ([check out this guide for example](https://www.omgubuntu.co.uk/2016/08/enable-bash-windows-10-anniversary-update)).
 
 ## UNIX commands
 

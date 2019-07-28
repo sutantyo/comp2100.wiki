@@ -7,11 +7,11 @@ Objectives:
 
 The workshop notes are on iLearn ([link](https://ilearn.mq.edu.au/pluginfile.php/5738057/mod_resource/content/2/Workshop%201%20Getting%20Started.pdf)).
 
-[Getting started](https://ilearn.mq.edu.au/mod/resource/view.php?id=5143953))
-
 ## Connecting to the UNIX server
 
-If you are using a Mac, DO NOT USE PUTTY as instructed in the workshop notes. Instead, open up the `terminal` app  call `ssh` from there.. If you're using Windows 10 Anniversary, I would recommend installing Ubuntu ([check out this guide for example](https://www.omgubuntu.co.uk/2016/08/enable-bash-windows-10-anniversary-update)).
+If you are using a Mac, DO NOT USE PUTTY as instructed in the workshop notes. Instead, there is a document under Section 2: Lab (Practical) Assignment Support Notes. There are two documents, ["Comp202 from Windows"](https://ilearn.mq.edu.au/pluginfile.php/5737967/mod_resource/content/2/COMP202%20from%20Windows.pdf) and ["Comp202 from Mac OSX"](https://ilearn.mq.edu.au/pluginfile.php/5737968/mod_resource/content/2/COMP202%20from%20Mac%20OSX.pdf).
+
+ open up the `terminal` app  call `ssh` from there.. If you're using Windows 10 Anniversary, I would recommend installing Ubuntu ([check out this guide for example](https://www.omgubuntu.co.uk/2016/08/enable-bash-windows-10-anniversary-update)).
 
 ## UNIX commands
 

@@ -5,7 +5,7 @@ Objectives:
 2. Learn basic UNIX commands
 3. Write a basic C program
 
-The workshop notes are on iLearn ([link](https://ilearn.mq.edu.au/mod/resource/view.php?id=5143953)).
+The workshop notes are on iLearn ([link](https://ilearn.mq.edu.au/pluginfile.php/5738057/mod_resource/content/2/Workshop%201%20Getting%20Started.pdf)).
 
 [Getting started](https://ilearn.mq.edu.au/mod/resource/view.php?id=5143953))
 

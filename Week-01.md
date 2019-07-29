@@ -5,7 +5,9 @@ Objectives:
 2. Learn basic UNIX commands
 3. Write a basic C program
 
-The workshop notes are on iLearn ([link](https://ilearn.mq.edu.au/pluginfile.php/5738057/mod_resource/content/2/Workshop%201%20Getting%20Started.pdf)).
+*Note that these wiki notes are my personal notes and they do NOT substitute the materials that are 
+made available to you on the iLearn page. These are only supplemental notes.*
+The workshop notes on iLearn for this week ([can be found here](https://ilearn.mq.edu.au/pluginfile.php/5738057/mod_resource/content/2/Workshop%201%20Getting%20Started.pdf)).
 
 ## Connecting to the UNIX server
 
@@ -21,15 +23,18 @@ cd dirname -- go to directory dirname
 cd .       -- go to current directory (i.e. useless)
 cd ..      -- go up one directory
 cd ~       -- go to home directory
-ls         -- list files
-pwd        -- print (show) working directory
-whoami     -- who you are
-man        -- open manual
-mv         -- move a file
-cp         -- copy a file
 mkdir      -- make a directory
 rmdir      -- remove a directory
 cat        -- output a (hopefully text) file
+ls         -- list files in the directory
+```
+and here is a few more that you should know well, eventually:
+```
+mv         -- move a file
+cp         -- copy a file
+pwd        -- print (show) working directory, i.e. where am i
+whoami     -- who you are
+man        -- open manual
 ```  
 
 Here are some harder ones for later:
@@ -43,11 +48,25 @@ I also highly recommend http://overthewire.org/wargames/bandit/ for a fun UNIX e
 
 ## Writing your C code
 
-I personally prefer to just connect to the server and work directly there. However, you have the option of using what is called an SFTP clients. These clients will connect to the UNIX server and then open it up as a folder (I will demonstrate this in class). You can then access the files from your local OS, e.g. use whatever text editor you are used to, and the client should update the file if you make any changes.
+You need to understand how UNIX works because you will be doing the majority of your work on the UNIX server (ash or iceberg). More will be made clear as we progress in the semester. 
+It is thus recommended that you compile your C code on the server to ensure that it can be run properly.
+This means you have to actually have the source code on the server.
+
+I personally prefer to just connect to the server and work directly there, because it is much simpler.
+However, if you are working for the university labs, where you have access to the H: drive (your personal
+drive), then whatever files you put there also exists on the server. In fact, what happens is: 
+your files are all stored on the UNIX server, and the Windows machine in the computer labs 
+are configured to load your private folder on the UNIX server as a Windows drive. 
+If you are working from the university, you can simply create a file anywhere on your H: drive, 
+and then edit it inside Windows with whatever text editor is available (notepad or notepad++).
+
+If you are working from home, obviously you do not have access to the H: drive (unless you do something
+fancy), but you have the option of using what is called an SFTP clients. These clients will connect to the UNIX server and then open it up as a folder, where you can then access the files directly (the SFTP clients should
+handle the synchronisation). 
 
 For Windows you can use WinSCP and for Mac you can use Cyberduck. I personally use Transmit, but I think it's a pay-app now (it used to be free for students). Note that you still need to connect to the UNIX server in order to compile and run your program. 
 
-If you want to work directly on the server, you can use `nano` or `pico` as a text editor. I personally use a text editor called `vim`, which is very useful if you want to be a programmer. I have some notes about `vim` below. 
+If you want to work directly on the server, you can use `nano` or `pico` as a text editor. I personally use a text editor called `vim`, which is a very popular text editor. I have some notes about `vim` below. 
 
 ## Extra notes
 
@@ -55,7 +74,12 @@ If you want to work directly on the server, you can use `nano` or `pico` as a te
 
 To edit a file on the server, I strongly recommend learning vim since I think it is a great text editor. However, it does have a steep learning curve. I wrote a set of slides here: https://slides.com/sutantyo/vim#/ with all the commands that I used (it's actually not a lot), and would be happy to talk about it if you are interested.
 
-Here are the basic commands that you need to master:
+Note that vim is not just a text editor that you can only use on a UNIX server. I primarily work with Atom, 
+and I use vim eclipse. My copy of Eclipse has vim plugin installed, and IntelliJ comes standard with vim 
+(you just tick a box if you want to enable it). vim is not just a text editor, it is a text input system!
+
+Here are the basic commands that will get you started. I will demonstrate these in class, so they
+are just here for reference (i.e. I'm not going to explain how vim works on a wiki page ...)
 ```
 esc and i (to switch modes)
 h,j,k,l (movements) - imho the HARDEST part of learning vim

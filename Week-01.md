@@ -28,7 +28,9 @@ rmdir      -- remove a directory
 cat        -- output a (hopefully text) file
 ls         -- list files in the directory
 ```
-and here is a few more that you should know well, eventually:
+Note also that you can use 'tab' for auto-completion and up and down arrow to look at your command history (I'll explain this in class ... ask me if I forget!)
+
+Here is a few more that you should know well, eventually:
 ```
 mv         -- move a file
 cp         -- copy a file

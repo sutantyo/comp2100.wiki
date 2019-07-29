@@ -54,11 +54,11 @@ This means you have to actually have the source code on the server.
 
 I personally prefer to just connect to the server and work directly there, because it is much simpler.
 However, if you are working for the university labs, where you have access to the H: drive (your personal
-drive), then whatever files you put there also exists on the server. In fact, what happens is: 
-your files are all stored on the UNIX server, and the Windows machine in the computer labs 
-are configured to load your private folder on the UNIX server as a Windows drive. 
+drive), then whatever files you put there also exists on the server. In fact
+all your files are actually stored on the UNIX server, and the Windows machine in the computer labs 
+are configured to load your folder on the UNIX server as a Windows drive. 
 If you are working from the university, you can simply create a file anywhere on your H: drive, 
-and then edit it inside Windows with whatever text editor is available (notepad or notepad++).
+and then edit it (in Windows) with whatever text editor is available (notepad or notepad++).
 
 If you are working from home, obviously you do not have access to the H: drive (unless you do something
 fancy), but you have the option of using what is called an SFTP clients. These clients will connect to the UNIX server and then open it up as a folder, where you can then access the files directly (the SFTP clients should

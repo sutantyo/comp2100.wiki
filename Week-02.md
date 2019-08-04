@@ -14,3 +14,7 @@ g, G    - double (see K&R Appendix B1.2)
 
 Easy to understand reading for Q3(d):
 https://www.geeksforgeeks.org/bit-fields-c/
+
+### C structs alignment
+
+Have a read of https://en.wikipedia.org/wiki/Data_structure_alignment for more information

@@ -88,5 +88,20 @@ typedef struct student{
 Assuming you fix the mistake in the above declaration, you can initalise the struct as follows:
 ```
 Student a = {12345678,"John Citizen", '0', 5.5, {"comp202", "systems programming", 5} };
+```
 
+### File I/O
+```
+#include<stdio.h>
+
+int main(int argc, char* argv[]){
+
+  FILE* in = fopen("in.1","rb");
+
+  char ch = fgetc(in);
+  while(ch != EOF){
+    printf("%c", ch);
+    ch = fgetc(in);
+  }
+}
 ```

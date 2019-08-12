@@ -68,3 +68,20 @@ typedef struct time {
   unsigned int am: 7;
 } Time;
 ```
+
+### Question 2
+
+A *wrong* declaration of a struct with inner struct:
+```
+typedef struct student{
+  unsigned int id;
+  char name[50];
+  int units;
+  float gpa;
+  struct unit{
+      char code[9];
+      char name[20];
+      int marks;
+  };
+} Student;
+```

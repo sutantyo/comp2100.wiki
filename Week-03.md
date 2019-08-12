@@ -1,3 +1,5 @@
+### Question 1
+
 ```
 #include<stdlib.h>
 #include<string.h>
@@ -20,4 +22,26 @@ int main(int argc, char* argv[]){
   else
     printf("pm\n");
 }
+```
+
+#### Alignment
+The following struct takes 8 bytes
+```
+typedef struct time {
+  char h;
+  char m;
+  char s;
+  short ms;
+  char am;
+} Time;
+```
+The following struct takes 6 bytes
+```
+typedef struct time {
+  char h;
+  char m;
+  char s;
+  char am;
+  short ms;
+} Time;
 ```

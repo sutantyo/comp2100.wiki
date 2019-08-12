@@ -46,6 +46,7 @@ typedef struct time {
 } Time;
 ```
 
+### Bit field
 The following struct takes 4 bytes
 ```
 typedef struct time {
@@ -56,7 +57,6 @@ typedef struct time {
   unsigned int am: 1;
 } Time;
 ```
-
 
 The following struct takes 8 bytes
 ```

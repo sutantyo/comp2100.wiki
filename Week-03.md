@@ -45,3 +45,26 @@ typedef struct time {
   short ms;
 } Time;
 ```
+
+The following struct takes 4 bytes
+```
+typedef struct time {
+  unsigned int h : 4;
+  unsigned int m : 6;
+  unsigned int s : 6;
+  unsigned int ms: 10;
+  unsigned int am: 1;
+} Time;
+```
+
+
+The following struct takes 8 bytes
+```
+typedef struct time {
+  unsigned int h : 4;
+  unsigned int m : 6;
+  unsigned int s : 6;
+  unsigned int ms: 10;
+  unsigned int am: 7;
+} Time;
+```

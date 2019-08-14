@@ -90,6 +90,36 @@ Assuming you fix the mistake in the above declaration, you can initalise the str
 Student a = {12345678,"John Citizen", '0', 5.5, {"comp202", "systems programming", 5} };
 ```
 
+```
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+typedef struct unit{
+  char code[8];
+  char unitname[50];
+} Unit;
+
+typedef struct student{
+  unsigned id;
+  char name[50];
+  char no_units;
+  Unit student_unit[2];
+} Student;
+
+int main(int argc, char* argv[]){
+
+  Unit a1 = {"comp202","systems programming"};
+  Unit a2 = {"comp333","algorithm"};
+
+  Student b = {12345678,"John Citizen", 3, {a1,a2}};
+
+  printf("unit code: %s\n", b.student_unit[0].code);
+  printf("unit code: %s\n", b.student_unit[1].code);
+
+}
+```
+
 ### File I/O
 ```
 #include<stdio.h>

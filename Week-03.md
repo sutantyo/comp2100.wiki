@@ -135,3 +135,31 @@ int main(int argc, char* argv[]){
   }
 }
 ```
+
+```
+
+#include<stdio.h>
+
+int main(int argc, char* argv[]){
+
+  printf("%u\n",argc);
+
+  FILE* infile = fopen(argv[1],"rb");
+  if (!infile)
+    puts("file not found");
+
+  char ch = fgetc(infile);
+  while (!feof(infile)){
+    printf("%c",ch);
+    ch = fgetc(infile);
+  }
+
+  /*
+  while (!feof(infile)){
+    char ch = fgetc(infile);
+    if (feof(infile)) break;
+    printf("%c",ch);
+  }
+  */
+}
+```

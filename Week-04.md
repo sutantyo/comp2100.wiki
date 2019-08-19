@@ -76,6 +76,7 @@ int main(int argc, char* argv[]){
 
 ### Declaring an array of string, contiguous block vs declaring an array of char pointers
 
+```
 int main(int argc, char* argv[]){
 
   // array of strings
@@ -103,7 +104,7 @@ int main(int argc, char* argv[]){
   printf("%s\n",ss[3]);
   printf("%s\n",ss[4]);
 }
-
+```
 ### Program parameters
 
 ```

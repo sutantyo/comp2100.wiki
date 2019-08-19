@@ -38,6 +38,26 @@ int main(int argc, char* argv[]){
 
 }
 ```
+### Pointers and arrays
+
+```
+int main(int argc, char* argv[]){
+
+  int arr[] = {65,70,75,80};
+  int* p = arr;
+  char* q = arr;
+
+  printf("%p\n",&arr[0]);
+  printf("%p\n",arr);
+  printf("%p\n",p);
+  printf("%p\n",q);
+
+  printf("%p\n",&arr[1]);
+  printf("%p\n",arr+1);
+  printf("%p\n",p+1);
+  printf("%p\n",q+1);
+}
+```
 ```
 
 int main(int argc, char* argv[]){

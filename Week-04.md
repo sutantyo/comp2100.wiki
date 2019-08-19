@@ -3,17 +3,21 @@
 ```
   int i = 50;
   int* p = &i;
+  int** q = &p; // pointer to a pointer
 
   // print the value
   printf("%d\n",i);
   printf("%d\n",*p);
-
+  printf("%d\n",*(*q));  // or **q
+  
   // print the address of i
   printf("%p\n", &i);
   printf("%p\n", p);
+  printf("%p\n", *q);
 
   // print the address of p
   printf("%p\n", &p);
+  printf("%p\n", q);
 ```
 
 ### Pointer to a struct 

@@ -74,14 +74,35 @@ int main(int argc, char* argv[]){
 }
 ```
 
-### Declaring an array of string, contiguous block
-```
-int[][6] = { "hello", "world", "how", "are", "you" };
-```
+### Declaring an array of string, contiguous block vs declaring an array of char pointers
 
+int main(int argc, char* argv[]){
 
-### Declaring an array of char pointers
+  // array of strings
+  char s[][100] = { "hello",
+      "world",
+      "how",
+      "hereisosmereallylongaweltijhawl;ealkawl;kejrha",
+      "you" };
 
+  printf("%lu\n",sizeof(s));
+
+  char a[] = "hello";
+  char* b = "world";
+  char c[] = {'h','o','w'};
+  // char* d = {'a','r','e'};  // no can do
+  char* d = "hereisosmereallylongaweltijhawl;ealkawl;kejrha";
+  char* e = "you";
+
+  char* ss[] = {a,b,c,d,e};
+
+  printf("%lu\n",sizeof(ss));
+  printf("%s\n",ss[0]);
+  printf("%s\n",ss[1]);
+  printf("%s\n",ss[2]);
+  printf("%s\n",ss[3]);
+  printf("%s\n",ss[4]);
+}
 
 ### Program parameters
 

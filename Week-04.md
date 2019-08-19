@@ -118,3 +118,42 @@ int main(int argc, char** argv){
    
   
 }
+```
+
+### malloc
+
+```
+typedef struct student {
+  char name[50];
+  char subject[100];
+  int id;
+} Student;
+
+int main(int argc, char* argv[]){
+
+  struct student a = {"Alvin", "Chipmunks"};
+  struct student* p;
+
+  p = &a;
+
+  printf("%s\n",a.name);
+  printf("%s\n",(*p).name);
+  printf("%s\n",p->name);
+
+  Student arr[100];
+  printf("%lu\n",sizeof(arr));
+  strcpy(arr[0].name,"John");
+  strcpy(arr[0].subject,"Comp202");
+  arr[0].id = 500;
+
+  Student* arr2[100];
+  arr2[0] = (Student*) malloc(1 * sizeof(Student*));
+  printf("%lu\n",sizeof(arr2));
+  strcpy((*arr2[0]).name,"John");
+  strcpy(arr2[0]->subject,"Comp202");
+
+  printf("%s\n",arr2[0]->subject);
+
+}
+```
+

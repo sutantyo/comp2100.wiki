@@ -154,30 +154,52 @@ typedef struct student {
 } Student;
 
 int main(int argc, char* argv[]){
-
-  struct student a = {"Alvin", "Chipmunks"};
+   
+  // make a struct
+  struct student a = {"Alvin", "Chipmunks", 50};
+  
+  // make a pointer to that struct
   struct student* p;
-
   p = &a;
 
+  // you can either use p or a to access the struct members:
   printf("%s\n",a.name);
   printf("%s\n",(*p).name);
   printf("%s\n",p->name);
 
+  // array of structs 
   Student arr[100];
+  // check out the size
   printf("%lu\n",sizeof(arr));
+
+  // arr[0] is empty, but it's allocated to contain struct data, 
+  // so we can just move the data over
   strcpy(arr[0].name,"John");
   strcpy(arr[0].subject,"Comp202");
   arr[0].id = 500;
 
+  // array of pointers
   Student* arr2[100];
-  arr2[0] = (Student*) malloc(1 * sizeof(Student*));
+  // check out the size
   printf("%lu\n",sizeof(arr2));
+
+  // arr2[0] is empty, so you cannot just put struct data there
+  // since right now no memory has been allocated to contain the 
+  // struct data
+  // if you allocate memory for a struct, you can give that address to 
+  // arr2[0], but right now, trying to do something like arr[0]->id = 500 
+  // like above will result in an error
+  // MAKE SURE YOU UNDERSTAND WHY THIS IS!!!
+
+  // allocate memory first
+  arr2[0] = (Student*) malloc(1 * sizeof(Student*));
+  
+  // now it works like above
   strcpy((*arr2[0]).name,"John");
   strcpy(arr2[0]->subject,"Comp202");
+  arr2[0]->id = 500;
 
   printf("%s\n",arr2[0]->subject);
-
 }
 ```
 

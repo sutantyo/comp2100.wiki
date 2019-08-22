@@ -129,19 +129,50 @@ int main(int argc, char* argv[]){
   printf("%s\n",ss[4]);
 }
 ```
-### Program parameters
+### Uppercase and lowercase program
+Please note that the following is a solution that was written in one of the classes. It is not the official solution (which should be released later). In particular, there is no checking if the file doesn't exist, plus I read each character using my own preferred method (for teaching).
 
+The idiom for reading a character at a time is
+```
+while ((c = fgetc(in)) != EOF) { ... }
 ```
 
-int main(int argc, char** argv){
+```
+int main(int argc, char* argv[]){
 
-   if (argc < 3){
-     printf("Please provide mode and filename");
-     exit(0);
-   }
-   
-  
+  if (argc < 3){
+    usage();
+    exit(1);
+  }
+
+  if (strcmp(argv[1],"-u") == 0){
+    FILE* infile = fopen(argv[2],"r");
+    if (infile){
+
+      char ch = fgetc(infile);
+      while(!feof(infile)){
+        if (isalnum(ch))
+            printf("%c",toupper(ch));
+        else
+            printf("%c",ch);
+        ch = fgetc(infile);
+      }
+      fclose(infile);
+    }
+    else{
+      puts("File not found");
+      exit(1);
+    }
+  }
+  else if (strcmp(argv[1],"-l") == 0){
+    puts("you want lowercase");
+  }
+  else{
+    usage();
+    printf("Unknown options %s\n", argv[1]);
+  }
 }
+
 ```
 
 ### malloc

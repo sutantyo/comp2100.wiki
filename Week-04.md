@@ -73,7 +73,7 @@ int main(int argc, char* argv[]){
 
 }
 ```
-
+### Why I dislike the word 'pointing to' when teaching pointers
 ```
 int main(int argc, char* argv[]){
 
@@ -98,8 +98,7 @@ int main(int argc, char* argv[]){
 }
 ```
 
-### Declaring an array of string, contiguous block vs declaring an array of char pointers
-
+### Array of char[] vs array of char*
 ```
 int main(int argc, char* argv[]){
 

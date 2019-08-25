@@ -222,7 +222,7 @@ int main(int argc, char* argv[]){
   // MAKE SURE YOU UNDERSTAND WHY THIS IS!!!
 
   // allocate memory first
-  arr2[0] = (Student*) malloc(1 * sizeof(Student*));
+  arr2[0] = (Student*) malloc(1 * sizeof(Student));
   
   // now it works like above
   strcpy((*arr2[0]).name,"John");

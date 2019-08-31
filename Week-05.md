@@ -35,7 +35,7 @@ void free_array(char** a, int n){
 ```
 
 ### Passing an array into another function
-
+```
 struct student{
   char name[50];
 };
@@ -54,7 +54,6 @@ void f(void* q){
   strcpy(arr2[1].name,"Homer");
   strcpy((*(arr2+1)).name,"Homer");
 }
-
 
 int main(int argc, char* argv[]){
 
@@ -78,3 +77,4 @@ int main(int argc, char* argv[]){
   // print the 2nd element of the 2nd array (which should change)
   printf("%s\n",arr2[1].name);
 }
+```

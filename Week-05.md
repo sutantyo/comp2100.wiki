@@ -11,7 +11,7 @@ void free_array(char** a, int n){
   free(a);
 }
 ```
-
+### Array of pointers
 ```
 
   int d[100];
@@ -33,3 +33,48 @@ void free_array(char** a, int n){
   printf("a[11] is %p\n",a[11]);
   printf("&d[11] is %p\n",&d[11]);
 ```
+
+### Passing an array into another function
+
+struct student{
+  char name[50];
+};
+
+// function takes in a pointer to pointers (i.e. an array
+// of pointers
+// can also take a void*, i.e. general address
+
+//void f(struct student** q){
+void f(void* q){
+  printf("%p\n",q);
+
+  //struct student** p = (struct student**) q;
+  struct student* arr2 = * ((struct student**) q + 1);
+
+  strcpy(arr2[1].name,"Homer");
+  strcpy((*(arr2+1)).name,"Homer");
+}
+
+
+int main(int argc, char* argv[]){
+
+  // make 3 arrays
+  struct student arr1[100]; 
+  struct student arr2[100];
+  struct student arr3[100];
+
+  // barr is an array of arrays
+  struct student* barr[100];
+  barr[0] = arr1;
+  barr[1] = arr2;
+  barr[2] = arr3;
+
+  // set 1st and 2nd element of the 2nd array to John and Jack
+  strcpy(arr2[0].name,"John");
+  strcpy(arr2[1].name,"Jack");
+  
+  // pass the array of arrays to function f 
+  f(barr);
+  // print the 2nd element of the 2nd array (which should change)
+  printf("%s\n",arr2[1].name);
+}

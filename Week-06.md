@@ -17,3 +17,38 @@ The above picture was taken from: https://thebittheories.com/little-endian-vs-bi
 
 So, if Big Endian feels more natural, why would you use Little Endian?
 
+## Hexdump
+
+You can use `od`, `hexdump`, or some online editor (e.g https://hexed.it/?hl=en). What I normally use is `xxd`, so
+here is the command I normally use:
+
+```
+xxd -c 1 test.bin
+```
+### Output:
+```
+00000000: 7b  {
+00000001: 40  @
+00000002: 65  e
+00000003: 76  v
+00000004: 65  e
+00000005: 6e  n
+00000006: 74  t
+00000007: 00  .
+```
+The option `-c` tells xxd how many columns to use (try `-c 2` etc). 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

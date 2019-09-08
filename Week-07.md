@@ -44,11 +44,16 @@ To do this conversion, we use the _bias_, which is 2^{k-1}-1 (i.e. 2^{7} - 1 = 1
 = 1023 for doubles).
 
 We use the remaining 23 bits to store the fraction. As the example above showed, the significand M
-is actually computed as M + f (where f is the fraction). For example, if the fraction is 1.00101, then 
+is actually computed as 1 + f (where f is the fraction bits). For example, if the number is 1.00101, then 
 we can just store 00101, because the leading 1 is implicitly there. 
 
 #### Denormalised form
 
+This form is used to represent 0.0 and -0.0 (all zeroes except for the first bit), and also to represent
+numbers very close to 0. In denormalised form, the exponent value is always 1 - bias, so in the case of
+floats, we are looking at number in the form M  * 2^{-126}. 
+
+Note that this time M does not have implicit 1 in front, so M = f, i.e. 0001 means 0.001 and 1001 means 1.001.
 
 ### Example
 

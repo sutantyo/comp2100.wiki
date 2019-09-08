@@ -60,3 +60,8 @@ Note that this time M does not have implicit 1 in front, so M = f, i.e. 0001 mea
 From the textbook, here is an 8-bit floating-point format, with 4 exponent bits, 3 fraction bits, and bias 7.
 
 ![floating point number example](https://i.imgur.com/93IEg61.png)
+
+### Round-to-even
+
+We can round number to the nearest even number when the number is exactly halfway. For example, 1.25, should it be rounded to 1.3 or 1.2? In round-to-even, it's 1.2. On the other hand, 1.35 will be rounded to 1.4.
+There are 

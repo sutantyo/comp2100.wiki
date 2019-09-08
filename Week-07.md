@@ -34,11 +34,24 @@ the _denormalised_ form, as opposed to _normalised_ form. See the following tabl
 
 ![Floating point numbers](https://i.imgur.com/JcuGpqR.png)
 
+#### Normalised form
+
 Let us discuss normalised form first. In the case of floats, we have 8 bits to represent the exponent, 
 corresponding to 0 to 255. Since we also want to have negative exponents, we want these bits to represent
 -126 to 127 instead (note that 0b00000000 and 0b11111111 cannot be used). We do not use two's complement 
 this time around to represent the negative values, so we should simply assign -126 to 0b00000001, i.e. 1.
 To do this conversion, we use the _bias_, which is 2^{k-1}-1 (i.e. 2^{7} - 1 = 127 for floats, 2^{10} - 1
 = 1023 for doubles).
+
+We use the remaining 23 bits to store the fraction. As the example above showed, the significand M
+is actually computed as M + f (where f is the fraction). For example, if the fraction is 1.00101, then 
+we can just store 00101, because the leading 1 is implicitly there. 
+
+#### Denormalised form
+
+
+### Example
+
+From the textbook, here is an 8-bit floating-point format, with 4 exponent bits, 3 fraction bits, and bias 7.
 
 ![floating point number example](https://i.imgur.com/93IEg61.png)

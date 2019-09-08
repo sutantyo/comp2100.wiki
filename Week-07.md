@@ -64,4 +64,16 @@ From the textbook, here is an 8-bit floating-point format, with 4 exponent bits,
 ### Round-to-even
 
 We can round number to the nearest even number when the number is exactly halfway. For example, 1.25, should it be rounded to 1.3 or 1.2? In round-to-even, it's 1.2. On the other hand, 1.35 will be rounded to 1.4.
-There are 
+There are reasons for doing this (statistical averages, see the textbook).
+
+In the case of floating point numbers, we want to round them such that the least significant bit equals zero. 
+For example, 10.11100 is halfway between 10.11 and 11.00.
+
+Other examples:
+* 10.010 is halfway between 10.0 and 10.1, and it will be rounded to 10.0
+* 10.011 is halfway between 10.01 and 10.10, so it will be rounded to 10.10
+* 10.110 is halfway between 10.10 and 11.00, so it will be rounded to 11.00
+* 11.001 is halfway between 11.00 and 11.01, so it will be rounded to 11.00
+
+### Smallest positive integer
+The smallest positive integer which cannot be represented is 1 followed by all zeroes, then 1.

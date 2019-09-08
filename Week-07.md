@@ -76,4 +76,4 @@ Other examples:
 * 11.001 is halfway between 11.00 and 11.01, so it will be rounded to 11.00
 
 ### Smallest positive integer
-The smallest positive integer which cannot be represented is 1 followed by all zeroes, then 1.
+The smallest positive integer which cannot be represented is 1 followed by all zeroes, then 1. Play around with a float converter, e.g. https://www.h-schmidt.net/FloatConverter/IEEE754.html, then put it 16,777,215, then 16,777,216.

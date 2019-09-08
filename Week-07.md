@@ -22,7 +22,8 @@ except that since we are in base 2, so we can have something like
 Note that we can make one saving: since a non-integer binary number always starts with 1, instead of storing
 1.01101, we can just store 01101. There is an added special case if the exponent is 0. 
 
-For the float type (4 bytes), the arrangement is | 1 | 8 | 23 |
+For the float type (4 bytes), the arrangement is [ 1 | 8 | 23 ] and for the double type (8 bytes)
+it is [ 1 | 11 | 52 ]
 
 ### Categories of single-precision floating-point values
 ![Floating point numbers](https://i.imgur.com/JcuGpqR.png)

@@ -22,21 +22,20 @@ where
 * the _exponent_ E is the exponent
 * the _significand_ M is a fractional binary number
 
-Note that we can make one saving: since a non-integer binary number always starts with 1, instead of storing
-1.01101, we can just store 01101. There is an added special case if the exponent is 0, which is
-the _denormalised_ form (see below).
-
-
-
 To represent the sign s, we only need one bit, so the rest of the bits can be used for the exponent 
 and the significand.
 For floats (4 bytes), the arrangement is [ 1 | 8 | 23 ] and for doubles (8 bytes)
 it is [ 1 | 11 | 52 ]. 
 
+Note that we can make one saving in the above example : since a non-integer binary number 
+always starts with 1, instead of storing
+1.01101, we can just store 01101. There is an added special case if the exponent is 0, which is
+the _denormalised_ form, as opposed to _normalised_ form. See the following table:
 
-
-### Categories of single-precision floating-point values
 ![Floating point numbers](https://i.imgur.com/JcuGpqR.png)
 
+Let us discuss normalised form first. In the case of floats, we have 8 bits to represent the exponent, 
+corresponding to 0 to 255. Since we also want to have negative exponents, we want these bits to represent
+-126 to 127 instead (note that 00000000 and 11111111 cannot be used). 
 
 ![floating point number example](https://i.imgur.com/93IEg61.png)

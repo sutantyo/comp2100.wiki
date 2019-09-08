@@ -38,6 +38,7 @@ Let us discuss normalised form first. In the case of floats, we have 8 bits to r
 corresponding to 0 to 255. Since we also want to have negative exponents, we want these bits to represent
 -126 to 127 instead (note that 0b00000000 and 0b11111111 cannot be used). We do not use two's complement 
 this time around to represent the negative values, so we should simply assign -126 to 0b00000001, i.e. 1.
-To do this conversion, we use the _bias_, which is normally 2^k - 
+To do this conversion, we use the _bias_, which is 2^{k-1}-1 (i.e. 2^{7} - 1 = 127 for floats, 2^{10} - 1
+= 1023 for doubles).
 
 ![floating point number example](https://i.imgur.com/93IEg61.png)

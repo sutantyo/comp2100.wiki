@@ -7,8 +7,22 @@ The IEEE floating-point-standard represents a number in the form
   V = (-1)^s * M * 2^E
 ```
 where 
-* the sign s
+* the _sign_ s determines if the number is negative or positive (0 is a special case)
+* the _significand_ M is a fractional binary number
+* the _exponent_ E is the exponent
 
+To understand floating point representation in C, just think about a number in scientific notation
+```
+   3.14159 * 10^12
+```
+except that since we are in base 2, so we can have something like
+```
+ 1.01101 * 2^52
+```
+Note that we can make one saving: since a non-integer binary number always starts with 1, instead of storing
+1.01101, we can just store 01101 (i.e. the fraction). 
+
+### Categories of single-precision floating-point values
 ![Floating point numbers](https://i.imgur.com/JcuGpqR.png)
 
 

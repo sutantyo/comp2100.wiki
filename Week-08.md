@@ -84,8 +84,16 @@ movl - move 4 bytes
 movq - move 8 bytes
 ```
 
-The possibilities are:
-* ~~Memory to Memory~~
+Where can you move (from and to):
+* register to register
+* register to memory
+* ~~register to immediate~~
+* memory to register
+* ~~memory to memory~~
+* ~~memory to immediate~~
+* immediate to register
+* immediate to memory
+* ~~immediate to immediate~~
 
 Rules:
 * cannot move from memory to memory

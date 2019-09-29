@@ -70,8 +70,8 @@ that you use the value in `%rax`. I guess you can think of `(%rax)` as dereferen
 
 #### Examples:
 
-* `9(%rax,%rdx)` is [9+ %rax+%rdx]
-* `0xFC(,%rcx,4)` is [0xFC+%rcx*4]
+* `9(%rax,%rdx)` is (9+ %rax+%rdx)
+* `0xFC(,%rcx,4)` is (0xFC+%rcx*4)
 
 ###
 
@@ -82,6 +82,8 @@ movb - move 1 byte
 movw - move 2 bytes
 movl - move 4 bytes
 movq - move 8 bytes
+
+movabsq - move absolute quad word (immediate)
 ```
 
 Where can you move (from and to):
@@ -97,11 +99,18 @@ Where can you move (from and to):
 
 Rules:
 * cannot move from memory to memory
+* if you move 1 byte, then you will only change 1 byte of the destination 
+* but `movl` is unique: it sets the high-order 4 bytes of the register to 0 (you move 4 bytes to a 8-bytes address, but it obliterates the higher 4 bytes)
 * `movq` can only have 32-bit immediate source operand (which is then sign extended to 64-bit for the destination). To have 64-bit immediate value, you need to use `movabsq`
-* `movl` is unique: it sets the high-order 4 bytes of the register to 0
+
 
 Examples:
-* `movl $0x4050, %eax`
+* `movl $0x4050, %eax` (move 4 bytes, immediate to register)
+* `movw %bp, %sp` (move 2 bytes, register to register)
+* `movb (%rdi,%rcx),%al` (move 1 byte, memory to register)
+* `movb ($-17, (%esp)` (move 1 byte, immediate to memory)
+* `movq %rax,-12(%rbp)` (move 8 bytes, register to memory)
+* `movabsq $0x0011223344556677, %rax` (move 8 bytes, immediate to register)
 
 ```
 movabsq

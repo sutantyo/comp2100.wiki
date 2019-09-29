@@ -122,6 +122,9 @@ movzbw, movzbl, movzbq, movzwl, movzwq,
 movsbw, movsbl, movsbq, movswl, movswq, movslq
 ```
 
+## Arithmetic operations
+
+![arithmetic operations](https://i.imgur.com/d1DtYbh.png)
 
 
 

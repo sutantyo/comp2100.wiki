@@ -7,6 +7,7 @@ Data types sizes: `b, w, l, q` (1,2,4,8 bytes). `s` for 4-byte float, `l` for 8-
 x86-64 CPU contains 16 general-purpose registers, each storing 64-bit values. 
 ```
 8bits  16bits    32bits   64bits
+
 %al   -> %ax   -> %eax  -> %rax  (return value)
 %bl   -> %bx   -> %ebx  -> %rbx
 %cl   -> %cx   -> %ecx  -> %rcx  (4th argument)

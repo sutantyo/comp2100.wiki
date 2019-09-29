@@ -1,3 +1,14 @@
+## Compilation
+
+To compile multiple files:
+```
+gcc file1.c file2.c -o name
+```
+Useful flags:
+* -S to compile into assembly code
+* -g for more debugging info
+* -g0 for no optimisation
+
 ## Memory and registers
 
 ![Sizes of C data types](https://i.imgur.com/Kq0cRRS.png)

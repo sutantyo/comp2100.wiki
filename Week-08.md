@@ -65,30 +65,43 @@ then computed as `Imm + R[r_b] + R[r_i] * s`, where
 
 ![Operand forms](https://i.imgur.com/Vbqc4uH.png)
 
-#### Example:
-
-* `9(%rax,%rdx)` is 9 + [%rax] + [%rdx]
-* `0xFC(,%rcx,4)` is 0xFC + [%rcx]*4
-
 Note that `(%rax)` means you retrieve the value in the address `%rax`, where `%rax` (no brackets) means
 that you use the value in `%rax`. I guess you can think of `(%rax)` as dereferencing a pointer.
 
-### Mov
+#### Examples:
+
+* `9(%rax,%rdx)` is [9+ %rax+%rdx]
+* `0xFC(,%rcx,4)` is [0xFC+%rcx*4]
+
+###
+
+`mov` simply moves some bytes from one location to another location. The basic `mov` are:
 
 ```
-movb
-movw
-movl
-movq
-movabsq
-movzbw, movzbl, movzbq, movzwl, movzwq, movzlq
-movsbw, movsbl, movsbq, movswl, movswq, movslq
+movb - move 1 byte
+movw - move 2 bytes
+movl - move 4 bytes
+movq - move 8 bytes
 ```
+
+The possibilities are:
+* ~~Memory to Memory~~
 
 Rules:
 * cannot move from memory to memory
 * `movq` can only have 32-bit immediate source operand (which is then sign extended to 64-bit for the destination). To have 64-bit immediate value, you need to use `movabsq`
 * `movl` is unique: it sets the high-order 4 bytes of the register to 0
+
+Examples:
+* `movl $0x4050, %eax`
+
+```
+movabsq
+movzbw, movzbl, movzbq, movzwl, movzwq, movzlq
+movsbw, movsbl, movsbq, movswl, movswq, movslq
+```
+
+
 
 
 

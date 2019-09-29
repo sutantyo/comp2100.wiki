@@ -17,7 +17,7 @@ Useful flags:
 ![Sizes of C data types](https://i.imgur.com/Kq0cRRS.png)
 
 In summary, please remember `b, w, l, q` corresponding to 1, 2, 4, 8 bytes. You also 
-have `s` for 4-byte float and `l`l for 8-byte double.
+have `s` for 4-byte float and `l` for 8-byte double.
 
 ### Registers
 

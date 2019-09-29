@@ -8,6 +8,7 @@ Useful flags:
 * -S to compile into assembly code
 * -g for more debugging info (i.e. it lets you see the C source)
 * -g0 for no optimisation
+* -c to create object file (not used in 202 afaik)
 
 ## Memory and registers
 

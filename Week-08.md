@@ -48,7 +48,7 @@ x86-64 CPU contains 16 general-purpose registers, each storing up to 64-bit.
 
 Operands of an assembly operation are either:
 * the source values (constant, register, memory) or 
-* the destination where the result should go to (register or memory). 
+* the destination location where the result should go to (register or memory). 
 
 There are three types: 
 * immediate (constants, e.g. $0x1f), 
@@ -56,7 +56,20 @@ There are three types:
 * memory 
 
 The most general form for addressing memory is `Imm(r_b,r_i,s)`, where the effective address is 
-then computed as `Imm + R[r_b] + R[r_i] * s`.
+then computed as `Imm + R[r_b] + R[r_i] * s`, where
+
+* Imm is the immediate offset,
+* r_b is the base register
+* r_i is the index register
+* s is the scale factor, which must be 1, 2, 4, or 8
+
+![Operand forms](https://i.imgur.com/Vbqc4uH.png)
+
+#### Example:
+
+`9(%rax,%rdx)` is 9 + [%rax] + [%rdx]
+
+`0xFC(,%rcx,4)` is 0xFC + [%rcx]*4
 
 ### Mov
 

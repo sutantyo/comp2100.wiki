@@ -1,5 +1,7 @@
 ## Memory and registers
 
+![Sizes of C data types](https://imgur.com/Kq0cRRS)
+
 Data types sizes: `b, w, l, q` (1,2,4,8 bytes). `s` for 4-byte float, `l` for 8-byte double. 
 
 x86-64 CPU contains 16 general-purpose registers, each storing 64-bit values. 

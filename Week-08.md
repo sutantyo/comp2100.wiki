@@ -6,7 +6,7 @@ gcc file1.c file2.c -o name
 ```
 Useful flags:
 * -S to compile into assembly code
-* -g for more debugging info
+* -g for more debugging info (i.e. it lets you see the C source)
 * -g0 for no optimisation
 
 ## Memory and registers

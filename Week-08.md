@@ -67,9 +67,11 @@ then computed as `Imm + R[r_b] + R[r_i] * s`, where
 
 #### Example:
 
-`9(%rax,%rdx)` is 9 + [%rax] + [%rdx]
+* `9(%rax,%rdx)` is 9 + [%rax] + [%rdx]
+* `0xFC(,%rcx,4)` is 0xFC + [%rcx]*4
 
-`0xFC(,%rcx,4)` is 0xFC + [%rcx]*4
+Note that `(%rax)` means you retrieve the value in the address `%rax`, where `%rax` (no brackets) means
+that you use the value in `%rax`. I guess you can think of `(%rax)` as dereferencing a pointer.
 
 ### Mov
 

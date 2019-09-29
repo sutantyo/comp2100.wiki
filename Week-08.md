@@ -83,7 +83,7 @@ movw - move 2 bytes
 movl - move 4 bytes
 movq - move 8 bytes
 
-movabsq - move absolute quad word (immediate)
+movabsq - move 8 bytes immediate (see rules below)
 ```
 
 Where can you move (from and to):
@@ -101,7 +101,8 @@ Rules:
 * cannot move from memory to memory
 * if you move 1 byte, then you will only change 1 byte of the destination 
 * but `movl` is unique: it sets the high-order 4 bytes of the register to 0 (you move 4 bytes to a 8-bytes address, but it obliterates the higher 4 bytes)
-* `movq` can only have 32-bit immediate source operand (which is then sign extended to 64-bit for the destination). To have 64-bit immediate value, you need to use `movabsq`
+* `movq` can only have 32-bit immediate source operand (which is then sign extended to 64-bit for the destination). To have 64-bit immediate value, you need to use `movabsq`. You can use `movq` to move 8 bytes
+from one register to another register/memory
 
 
 Examples:
@@ -112,9 +113,12 @@ Examples:
 * `movq %rax,-12(%rbp)` (move 8 bytes, register to memory)
 * `movabsq $0x0011223344556677, %rax` (move 8 bytes, immediate to register)
 
+These are sign-extend moves i.e. you move to a larger register, then set the higher order bits to
+either 0 or 1 (for a negative number). The `z` version is the zero-extend, the `s` version is the sign extend.
+Note that there is no `movzlq` version.
+
 ```
-movabsq
-movzbw, movzbl, movzbq, movzwl, movzwq, movzlq
+movzbw, movzbl, movzbq, movzwl, movzwq, 
 movsbw, movsbl, movsbq, movswl, movswq, movslq
 ```
 

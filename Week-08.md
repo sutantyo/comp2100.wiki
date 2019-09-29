@@ -1,6 +1,6 @@
 ## Memory and registers
 
-![Sizes of C data types](https://imgur.com/Kq0cRRS)
+![Sizes of C data types](https://i.imgur.com/Kq0cRRS.png)
 
 Data types sizes: `b, w, l, q` (1,2,4,8 bytes). `s` for 4-byte float, `l` for 8-byte double. 
 

@@ -46,7 +46,14 @@ x86-64 CPU contains 16 general-purpose registers, each storing up to 64-bit.
 
 ### Operands
 
-Operands of an assembly operation are the source values (constant, register, memory) or the destination where the result should go to (register or memory). There are three types: *immediate* (constants, e.g. $0x1f), *register* (r_a),  or *memory*. 
+Operands of an assembly operation are either:
+* the source values (constant, register, memory) or 
+* the destination where the result should go to (register or memory). 
+
+There are three types: 
+* immediate (constants, e.g. $0x1f), 
+* register (r_a),  
+* memory 
 
 The most general form for addressing memory is `Imm(r_b,r_i,s)`, where the effective address is 
 then computed as `Imm + R[r_b] + R[r_i] * s`.

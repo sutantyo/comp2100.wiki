@@ -30,9 +30,3 @@ CF - carry flag,
 CF is set when you add/sub two unsigned numbers and there is an overflow. OF is set when you use signed numbers
 instead of unsigned.
 
-
-compare1:
-    cmpl    %esi, %edi
-    setl    %al
-    movzbl  %al, %eax
-    ret

@@ -40,7 +40,7 @@ or signed (see Q3c).
 See notes on flags above. Some important notes:
 * (b) will set CF to 1 because the unsigned subtraction overflows 
 (inputs are two small unsigned numbers, but output is a big unsigned number)
-* (c) `cmpl` is the same as `subl`, in a sense that they both subtract
+* (c) `cmpl` is the same as `subl`, in a sense that they both subtract, but `cmpl` does not store the result
 ### Question 4
 
 You may need these to work out the jumps

@@ -28,7 +28,7 @@ CF   (unsigned) t < (unsigned) a
 ZF   (t == 0)
 SF   (t < 0)
 OF   (a < 0 == b < 0) && (t < 0 != a < 0)
-
+```
 
 CF is set when you add/sub two unsigned numbers and there is an overflow. OF is set when you use signed numbers
 instead of unsigned. Note however that CF and SF are both set regardless if the operation was on unsigned

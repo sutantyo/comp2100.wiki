@@ -10,7 +10,7 @@ Please refer to your assembly reference, but at any case, here are the important
 %dil  -> %di   -> %edi  -> %rdi  (1st argument)
 ```
 and the set instructions:
-[Set Instructions](https://i.imgur.com/Wp9W7ec.png)
+![Set Instructions](https://i.imgur.com/Wp9W7ec.png)
 These set instructions are based on FLAGS register, which are a 1-bit flags that was triggered by some instruction. 
 As far as I know, these are the ones that you are going to need (there are more):
 ```

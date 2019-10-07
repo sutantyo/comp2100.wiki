@@ -25,3 +25,7 @@ CF - carry flag,
 CF is set when you add/sub two unsigned numbers and there is an overflow. OF is set when you use signed numbers
 instead of unsigned.
 
+### Question 4
+
+You may need these to work out the jumps
+![jumps](https://i.imgur.com/7yrECrQ.png)

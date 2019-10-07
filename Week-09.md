@@ -25,6 +25,10 @@ OF - overflow flag, if an overflow occurred during an add or sub
 CF - carry flag, 
 ```
 
+#### CF vs OF
+
+CF is set when you add/sub two unsigned numbers and there is an overflow. OF is set when you use signed numbers
+instead of unsigned.
 
 
 compare1:

@@ -74,12 +74,14 @@ which does
 subq $8, %rsp
 movq %rbp, (%rsp)
 ```
+
 so now we have
+```
 %rbp   : 0x7fffffffea10   (this is where you start storing local variables)
 (%rbp) : 0x0000555555554720      
 %rsp   : 0x7fffffffe9e0
 (%rsp) : 0x00007fffffffea10 (i.e. where we have to back after finishing f1)
- 
+``` 
 
 Now, we have saved main's %rbp, so we can overwrite it, with f1's %rbp
 (where variables should start being stored)

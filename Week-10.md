@@ -17,7 +17,7 @@ popq %rbp
 is equivalent to
 ```
 movq (%rsp), %rbp
-addq $8, %rbp
+addq $8, %rsp
 ```
 
 

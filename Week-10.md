@@ -49,8 +49,9 @@ It is the responsibility of the caller to preserve the values in these registers
 
 ```
 push %rbp
-mov %rsp, %rbp
-sub $0x18, %rsp
+mov  %rsp, %rbp
+sub  $0x18, %rsp
+mov  %edi,-0x14(%rbp)
 ```
 
 ```

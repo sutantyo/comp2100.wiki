@@ -98,6 +98,8 @@ and finally move the stack pointer (%rsp) further down:
 sub $0x18,%rsp
 ```
 (apparently we need 24 bytes) 
+
+What we have now:
 ```
 %rbp   : 0x7fffffffe9e0  
 (%rbp) : 0x00007fffffffea10   

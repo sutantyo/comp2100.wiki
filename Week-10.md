@@ -88,6 +88,8 @@ Now, we have saved main's %rbp, so we can overwrite it, with f1's %rbp
 ```
 mov %rsp, %rbp
 ```
+meaning we now have:
+```
 %rbp   : 0x7fffffffe9e0  
 (%rbp) : 0x00007fffffffea10   
 %rsp   : 0x7fffffffe9e0

@@ -84,7 +84,7 @@ so now we have
 ``` 
 
 Now, we have saved main's %rbp, so we can overwrite it, with f1's %rbp
-(where variables should start being stored)
+(i.e. where f1 local variables should start being stored)
 ```
 mov %rsp, %rbp
 ```
@@ -93,23 +93,40 @@ mov %rsp, %rbp
 %rsp   : 0x7fffffffe9e0
 (%rsp) : 0x00007fffffffea10 
 ```
-
-
-
-
+and finally move the stack pointer (%rsp) further down:
 ```
-push %rbp
-mov  %rsp, %rbp
-sub  $0x18, %rsp
-mov  %edi,-0x14(%rbp)
+sub $0x18,%rsp
+```
+(apparently we need 24 bytes) 
+```
+%rbp   : 0x7fffffffe9e0  
+(%rbp) : 0x00007fffffffea10   
+%rsp   : 0x7fffffffe9c8
+(%rsp) : 0x0000000000f0b2ff (garbage)
 ```
 
+So, now we are in f1, we will just be doing f1 stuffs ... until we hit the end:
 ```
 leaveq
 ```
-equivalent to
+which equivalent to
 ```
 movq %rbp, %rsp
 popq %rbp
+    which is equivalent to  movq (%rsp), %rbp
+                            addq $8, %rsp
 ```
-
+BEFORE leaveq, we have
+```
+%rbp   : 0x7fffffffe9e0  
+(%rbp) : 0x00007fffffffea10   
+%rsp   : 0x7fffffffe9c8
+(%rsp) : 0x0000000b00000011 (no idea what this is)
+```
+and AFTER leaveq, we have
+```
+%rbp   : 0x7fffffffea10  
+(%rbp) : 0x0000555555554720   
+%rsp   : 0x7fffffffe9e8
+(%rsp) : 0x00005555555546f4
+```

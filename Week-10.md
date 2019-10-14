@@ -45,7 +45,7 @@ Callee-save registers are:
 All other registers except for `%rsp` are caller-saved registers, that is, they can be modified any function.
 It is the responsibility of the caller to preserve the values in these registers.
 
-### 
+### Entering and Leaving
 
 ```
 push %rbp

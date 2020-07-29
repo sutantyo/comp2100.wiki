@@ -23,10 +23,14 @@ cd dirname -- go to directory dirname
 cd .       -- go to current directory (i.e. useless)
 cd ..      -- go up one directory
 cd ~       -- go to home directory
+cd -       -- go to previous directory
 mkdir      -- make a directory
 rmdir      -- remove a directory
 cat        -- output a (hopefully text) file
 ls         -- list files in the directory
+ctrl+l     -- clear the screen
+ctrl+c     -- cancel a running program
+ctrl+d     -- (does something, ask me in class)
 ```
 Note also that you can use 'tab' for auto-completion and up and down arrow to look at your command history (I'll explain this in class ... ask me if I forget!)
 

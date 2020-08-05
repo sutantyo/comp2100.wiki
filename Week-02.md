@@ -12,6 +12,7 @@ The difference being, they all have different sizes:
 - short is 2 bytes (16 bits)
 - int is 4 bytes (32 bits) 
 - long is 8 bytes (64 bits)
+
 You may think of char as a character, sure and that's how you normally use them (e.g. an array of characters),
 but a character is really just a number between 0 and 255 (i.e. ASCII).
 Basically, any variable is just a bunch of 0s and 1s. If I give you a string of 0s and 1s, you can read it as

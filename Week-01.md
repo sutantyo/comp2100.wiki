@@ -119,13 +119,16 @@ Here is something a bit more advanced.
 
 You can connect to the UNIX server without entering your password if you set up a public/private key pair. If you have heard of public-key cryptography, then this here is exactly that: you put your public key on the server, and later on the server will let you connect only if you can show the corresponding private key. 
 
-If you are using PuTTy, I'm sorry, I don't know a fast way to do this, but you can follow the instructions here: [setting up ssh key on windows](https://www.ssh.com/ssh/putty/windows/puttygen)
 
-If you are using a mac or a linux, then we will use the following guide: [generating your ssh key](https://docs.joyent.com/public-cloud/getting-started/ssh-keys/generating-an-ssh-key-manually/manually-generating-your-ssh-key-in-mac-os-x)
+
+If you are using a mac or a linux, then this is based on the following guide (which you can refer to in case what I write here doesn't work): [generating your ssh key](https://docs.joyent.com/public-cloud/getting-started/ssh-keys/generating-an-ssh-key-manually/manually-generating-your-ssh-key-in-mac-os-x). 
+
+If you are using windows, the steps are similar on the server side, but you have to do something different on the Windows computer.
+If you are using PuTTy, I'm sorry, I don't know a fast way to do this, but you can follow the instructions here: [setting up ssh key on windows](https://www.ssh.com/ssh/putty/windows/puttygen).
 
 The steps are as follows:
 
-1. Generate ssh key pair. You can leave the passphrase empty, otherwise you'll get asked for it every time you use the key (it's up to you, choose between security vs convenience)
+1. *Windows and Mac*: Generate ssh key pair. You can leave the passphrase empty, otherwise you'll get asked for it every time you use the key (it's up to you, choose between security vs convenience). 
     ```
     $ ssh-keygen -t rsa
     Generating public/private rsa key pair.
@@ -134,11 +137,12 @@ The steps are as follows:
     Enter same passphrase again:
     ```
     Be careful not to overwrite any existing file, in case you need it. The default file name is going to be 
-    `id_rsa`, inside your `.ssh` directory.
+    `id_rsa`, inside your `~/.ssh` directory on Mac, and in the `.ssh` directory in your user directory in Windows 
+    (usually `C:\Users\yourusername\.ssh`).  
     If you called the file `filename`, then two files will be generated: `filename` and `filename.pub`. 
     Obviously the second file is the public key.
 
-2. Now we need to set up things server-side. Connect to ash, then create a .ssh directory (if it's not already there):
+2. *Windows and Mac*: Now we need to set up things server-side. Connect to ash, then create a .ssh directory (if it's not already there):
     ```
     cd ~
     mkdir .ssh
@@ -152,7 +156,7 @@ The steps are as follows:
     ```
     then open the file `authorized_keys`, open your public key file, and copy and paste the contents there.
 
-3. Now back on your computer, add the key to your keychain:
+3. *Mac*: Now back on your computer, add the key to your keychain:
     ```
     ssh-add <your private key file>
     ```
@@ -160,3 +164,24 @@ The steps are as follows:
     ```
     ssh username@ash.science.mq.edu.au
     ```
+    You can also alias this so that you only type one word to connect to the server. 
+    If they don't already exist, create either .zshrc (if you're on a new mac using Z-shell) or .bashrc in your home directory (i.e cd ~). 
+    Put this line in there:
+    ```
+    alias ash username@ash.science.mq.edu.au
+    ```
+    and restart the terminal app. Now, every time you type ash, it will connect you to the server using the key.
+
+4. *Window*: I can't seem to get ssh-add to automatically work on Windows, so you have to do extra work. 
+    The command to connect is
+    ```
+    ssh -i keyname username@ash.science.mq.edu.au
+    ```
+    where keyname is the name of the file containing your private key (the one you generated earlier). To make a one-word command to connect, 
+    you need to create a .bat file in one of the windows executable paths. I chose C:\Windows, but to do this you need to run CMD with 
+    admin permission. Simply go to C:\Windows and create a file ash.bat with the above line, and from now on, whenever you type ash 
+    on the command prompt, you'll connect to the server. You can create a file using the command:
+    ```
+    copy con ash.bat
+    ```
+    type in the ssh line in it, and then press ctrl+z and enter to finish.

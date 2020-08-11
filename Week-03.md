@@ -15,6 +15,7 @@ typedef struct time {
 
 int main(int argc, char* argv[]){
   Time t = {11,31,53,924,1};
+  struct time t2 = {11,31,53,924,1};
 
   printf("%u:%u:%u.%u ",t.h,t.m,t.s,t.ms);
   if (t.am)

@@ -128,7 +128,7 @@ If you are using PuTTy, I'm sorry, I don't know a fast way to do this, but you c
 
 The steps are as follows:
 
-1. *Windows and Mac*: Generate ssh key pair. You can leave the passphrase empty, otherwise you'll get asked for it every time you use the key (it's up to you, choose between security vs convenience). 
+1. **Windows and Mac**: Generate ssh key pair. You can leave the passphrase empty, otherwise you'll get asked for it every time you use the key (it's up to you, choose between security vs convenience). 
     ```
     $ ssh-keygen -t rsa
     Generating public/private rsa key pair.
@@ -142,7 +142,7 @@ The steps are as follows:
     If you called the file `filename`, then two files will be generated: `filename` and `filename.pub`. 
     Obviously the second file is the public key.
 
-2. *Windows and Mac*: Now we need to set up things server-side. Connect to ash, then create a .ssh directory (if it's not already there):
+2. **Windows and Mac**: Now we need to set up things server-side. Connect to ash, then create a .ssh directory (if it's not already there):
     ```
     cd ~
     mkdir .ssh
@@ -156,7 +156,7 @@ The steps are as follows:
     ```
     then open the file `authorized_keys`, open your public key file, and copy and paste the contents there.
 
-3. *Mac*: Now back on your computer, add the key to your keychain:
+3. **Mac**: Now back on your computer, add the key to your keychain:
     ```
     ssh-add <your private key file>
     ```
@@ -172,7 +172,7 @@ The steps are as follows:
     ```
     and restart the terminal app. Now, every time you type ash, it will connect you to the server using the key.
 
-4. *Window*: I can't seem to get ssh-add to automatically work on Windows, so you have to do extra work. 
+3. **Window**: I can't seem to get ssh-add to automatically work on Windows, so you have to do extra work. 
     The command to connect is
     ```
     ssh -i keyname username@ash.science.mq.edu.au

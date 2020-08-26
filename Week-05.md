@@ -82,6 +82,14 @@ int main(int argc, char* argv[]){
 ## Sorting Array of String
 
 ```
+static int cmpStrings(const void *p1, const void *p2){
+
+  char* c = *(char**) p1;
+  char* d = *(char**) p2;
+  return strcmp(c,d);
+
+}
+
 int main(int argc, char* argv[]){
 
   int size = 0;
@@ -104,5 +112,8 @@ int main(int argc, char* argv[]){
       printf("%p\n",a);
     }
   }
-}
+  
+   qsort(a,size,sizeof(char*),cmpStrings);
+   // now try printing it
+ }
 ```

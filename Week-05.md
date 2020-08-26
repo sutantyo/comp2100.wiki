@@ -78,3 +78,31 @@ int main(int argc, char* argv[]){
   printf("%s\n",arr2[1].name);
 }
 ```
+
+## Sorting Array of String
+
+```
+int main(int argc, char* argv[]){
+
+  int size = 0;
+  int max_size = 5;
+
+  /* make array of char */
+  char buf[256];
+  char **a = (char**) malloc(max_size*sizeof(char *));
+
+  while((scanf("%s",buf)) == 1){
+    printf("%p\n",a);
+    a[size] = malloc(256);
+    strcpy(a[size],buf);
+    size++;
+    if (size >= max_size){
+      max_size = max_size+10;
+      printf("%d\n",max_size);
+      a = (char**) realloc(a,max_size*sizeof(char*));
+      puts("reallocated");
+      printf("%p\n",a);
+    }
+  }
+}
+```

@@ -133,7 +133,7 @@ b h w g - 1 2 4 8 bytes
 
 ### Pushing and Popping Stack Data
 
-Reference: Section 3.4.4, pg. 225
+Reference: Section 3.4.4, pg. 225 and Section 3.7.1, pg. 275
 
 ```
 pushq %rbp
@@ -152,7 +152,8 @@ is equivalent to
 movq (%rsp), %rbp
 addq $8, %rsp
 ```
-
+For this part, you need to understand what a stack frame is, as pictured below:
+![Stack Frame](https://imgur.com/u0XYsML)
 
 
 ### Caller-Save and Callee-Save Registers

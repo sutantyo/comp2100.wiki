@@ -42,11 +42,13 @@ To compile, I use the flags `-O0 -g` (optimisation level 0, i.e. don't optimise,
 Reference: https://visualgdb.com/gdbreference/commands/x 
 
 One thing you can do in gdb (which probably isn't that useful for the assignment) 
-is that you can print the value of a variable declared within the scope.
+is that you can print the value of a variable declared within the scope. 
 For example, if you are in the scope of main, you can print out the values of each variable, and also get their type and size.
+By the way, the values, don't expect to see the same numbers everywhere, because some values are random (e.g. memory addresses),
+so they will change every time you compile the code.
 ```
->>> print a
-$7 = {[0] = 140737351932400, [1] = 0, [2] = 93824992233392, [3] = 93824992232800}   // why do you get weird values here?
+>>> print a // why do you get weird values here?
+$7 = {[0] = 140737351932400, [1] = 0, [2] = 93824992233392, [3] = 93824992232800}   
 >>> print &a
 $8 = (long (*)[4]) 0x7fffffffe9c0
 >>> ptype a
@@ -65,10 +67,30 @@ You have to use the registers. In my example above, the function `f1` uses the t
 the registers, so let's do that. Step into the `f1` function and try to inspect the variables.
 
 ```
-
-
+>>> print p1
+$14 = (long *) 0x7fffffffe9c0
+>>> print &p1
+$15 = (long **) 0x7fffffffe968
+>>> print p1[0]
+$16 = 1
 ```
-
+Notice that you no longer have an array now, it's just a pointer. Since `p1` is the first parameter, we know that it is stored in `%rdi`, 
+so let's try printing that out
+```
+>>> x ($rdi)
+0x7fffffffe9c0: 0x0000000000000001
+>>> x ($rdi+8)
+0x7fffffffe9c8: 0x0000000000000002
+```
+and also play around with the second parameter (can you explain what's going on?)
+```
+>>> x ($rsi)
+0x7fffffffe9b0: 0x0000000600000005
+>>> x ($rsi+8)
+0x7fffffffe9b8: 0x0000000800000007
+```
+Remember that right now we are asking gdb to read an 8-byte number, and what is stored there is actually `00 00 00 05` followed by `00 00 00 06` 
+(2 4-byte numbers), so, remember little-endian, this is how you store the number `0x0000000600000005`. 
 
 ### Pushing and Popping Stack Data
 

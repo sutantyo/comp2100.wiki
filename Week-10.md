@@ -1,3 +1,40 @@
+### Code Example
+
+Here is the code that I am using to 
+
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+int f2(long a, int b, int* p){
+
+  int x = ((int) a) + b + p[0];
+  return x + 5;
+}
+
+int f1(long* p1, int* p2, char* p3){
+
+  p1[2] = 19;
+  p2[3] = 20;
+  p3[1] = 'd';
+
+  int x = f2(p1[0],p2[1],p2);
+  return x + 10;
+}
+
+int main(int argc, char* argv[]){
+
+  long a[4] = {1,2,3,4};
+  int b[4] = {5,6,7,8};
+  char c[4] = {10,11,12,13};
+
+  int x = f1(a,b,c);
+
+  int d = x + 10;
+}
+```
+
 ### Pushing and Popping Stack Data
 
 Reference: Section 3.4.4, pg. 225

@@ -34,6 +34,22 @@ int main(int argc, char* argv[]){
   int d = x + 10;
 }
 ```
+To compile, I use the flags `-O0 -g` (optimisation level 0, i.e. don't optimise, which should be the default, but well, just to be safe).
+
+
+### Inspecting variables, registers, memories
+
+Reference: https://visualgdb.com/gdbreference/commands/x 
+
+One thing you can do in gdb (which probably isn't that useful for the assignment) 
+is that you can print the value of a variable declared within the scope.
+For example, if you are in the scope of main, you can print out the values of each variable, and also get their type
+```
+>>> print a
+$7 = {[0] = 140737351932400, [1] = 0, [2] = 93824992233392, [3] = 93824992232800}
+>>> ptype a
+type = long [4]
+```
 
 ### Pushing and Popping Stack Data
 

@@ -1,6 +1,6 @@
 ### Code Example
 
-Here is the code that I am using to 
+Here is the code that I am using for the example this week.
 
 ```c
 #include<stdio.h>

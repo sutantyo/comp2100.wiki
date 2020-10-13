@@ -278,3 +278,5 @@ Now, we finished with `f1`, so we have to restore main's `%rbp` and `%rsp`. Afte
 >>> x/gx $rsp
 0x7fffffffe988: 0x000055555555477e
 ```
+In case you see a `popq` instead, well, it's really not that difficult to work out what happens. A stack is a stack, so really, push and pop is just
+a matter of moving the stack pointer, and then putting something there.

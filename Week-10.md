@@ -37,19 +37,38 @@ int main(int argc, char* argv[]){
 To compile, I use the flags `-O0 -g` (optimisation level 0, i.e. don't optimise, which should be the default, but well, just to be safe).
 
 
-### Inspecting variables, registers, memories
+### Inspecting variables, registers, memory
 
 Reference: https://visualgdb.com/gdbreference/commands/x 
 
 One thing you can do in gdb (which probably isn't that useful for the assignment) 
 is that you can print the value of a variable declared within the scope.
-For example, if you are in the scope of main, you can print out the values of each variable, and also get their type
+For example, if you are in the scope of main, you can print out the values of each variable, and also get their type and size.
 ```
 >>> print a
-$7 = {[0] = 140737351932400, [1] = 0, [2] = 93824992233392, [3] = 93824992232800}
+$7 = {[0] = 140737351932400, [1] = 0, [2] = 93824992233392, [3] = 93824992232800}   // why do you get weird values here?
+>>> print &a
+$8 = (long (*)[4]) 0x7fffffffe9c0
 >>> ptype a
 type = long [4]
+>>> print sizeof(a)
+$9 = 32
+>>> print sizeof(c)
+$10 = 4
+>>> print sizeof(&a)
+$11 = 8
 ```
+
+Why not useful? Because in your assignment, you cannot see the source code, so you don't know what the variable names are.
+You have to use the registers. In my example above, the function `f1` uses the three arrays as the parameters, named
+`p1`, `p2`, and `p3`, so you can still use `print`, but the whole point of this exercise is for you to learn how to inspect
+the registers, so let's do that. Step into the `f1` function and try to inspect the variables.
+
+```
+
+
+```
+
 
 ### Pushing and Popping Stack Data
 

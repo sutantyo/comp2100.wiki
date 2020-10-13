@@ -92,6 +92,45 @@ and also play around with the second parameter (can you explain what's going on?
 Remember that right now we are asking gdb to read an 8-byte number, and what is stored there is actually `00 00 00 05` followed by `00 00 00 06` 
 (2 4-byte numbers), so, remember little-endian, this is how you store the number `0x0000000600000005`. 
 
+Now, more on the `x` command. You can type `help x` in gdb to get a quick summary (which is actually useful). The more useful ones are
+```
+>>> x/x ($rsi+8)   (default, hexadecimal)
+0x7fffffffe9b8: 0x0000000800000007
+>>> x/d ($rsi+8)   (integer)
+0x7fffffffe9b8: 34359738375 
+>>> x/u ($rsi+8)   (unsigned integer)
+0x7fffffffe9b8: 34359738375
+>>> x/t ($rsi+8)   (I doubt you'd ever use this)
+0x7fffffffe9b8: 0000000000000000000000000000100000000000000000000000000000000111
+```
+You can put a number if you want to inspect more than one location
+```
+>>> x/4x ($rdi)
+0x7fffffffe9c0: 0x0000000000000001      0x0000000000000002
+0x7fffffffe9d0: 0x0000000000000003      0x0000000000000004
+>>> x/2x ($rsi)
+0x7fffffffe9b0: 0x0000000600000005      0x0000000800000007
+```
+The funny thing is, you can actually go backwards (but it will print in forward order, I mean, just take a look)
+```
+>>> x/-4x ($rdi+32)
+0x7fffffffe9c0: 0x0000000000000001      0x0000000000000002
+0x7fffffffe9d0: 0x0000000000000003      0x0000000000000004
+```
+Finally, you can specify how many bytes you want to read. Unfortunately, it's not `bwlq`, it's `bhwg` (I mess up the `w` all the time).
+```
+>>> x/4xw ($rsi)
+0x7fffffffe9b0: 0x00000005      0x00000006      0x00000007      0x00000008
+>>> x/4wd ($rsi)
+0x7fffffffe9b0: 5       6       7       8
+```
+The ordering doesn't matter by the way, so the above is not a typo. Anyway, to summarise, the ones I remember using are
+```
+x - hexadecimal
+d - integer
+b h w g - 1 2 4 8 bytes
+```
+
 ### Pushing and Popping Stack Data
 
 Reference: Section 3.4.4, pg. 225

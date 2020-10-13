@@ -153,7 +153,7 @@ movq (%rsp), %rbp
 addq $8, %rsp
 ```
 For this part, you need to understand what a stack frame is, as pictured below:
-![Stack Frame](https://imgur.com/a/2IaTaAf)
+![Stack Frame](https://i.imgur.com/u0XYsML.png)
 
 
 ### Caller-Save and Callee-Save Registers

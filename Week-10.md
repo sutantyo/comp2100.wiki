@@ -153,7 +153,7 @@ movq (%rsp), %rbp
 addq $8, %rsp
 ```
 For this part, you need to understand what a stack frame is, as pictured below:
-![Stack Frame](https://i.imgur.com/u0XYsML.png)
+![Stack Frame](https://i.imgur.com/u0XYsML.png). See below for a worked example.
 
 
 ### Caller-Save and Callee-Save Registers
@@ -181,90 +181,100 @@ It is the responsibility of the caller to preserve the values in these registers
 
 ### Worked example
 
+Here are the important bits for the three functions I have in the code:
+
+```
+main:
+  0x0000555555554779 <+124>:   callq  0x555555554697 <f1>
+  0x000055555555477e <+129>:   mov    %eax,-0x48(%rbp)
+  0x0000555555554781 <+132>:   mov    -0x48(%rbp),%eax
+
+f1: 
+   0x0000555555554697 <+0>:     push   %rbp
+   0x0000555555554698 <+1>:     mov    %rsp,%rbp
+   0x000055555555469b <+4>:     sub    $0x28,%rsp
+   ...
+   0x00005555555546ea <+83>:    mov    %rax,%rdi
+   0x00005555555546ed <+86>:    callq  0x55555555466a <f2>
+   0x00005555555546f2 <+91>:    mov    %eax,-0x4(%rbp)
+   0x00005555555546f5 <+94>:    mov    -0x4(%rbp),%eax
+   0x00005555555546f8 <+97>:    add    $0xa,%eax
+   0x00005555555546fb <+100>:   leaveq
+   0x00005555555546fc <+101>:   retq
+
+f2:
+   0x000055555555466a <+0>:     push   %rbp
+   0x000055555555466b <+1>:     mov    %rsp,%rbp
+   0x000055555555466e <+4>:     mov    %rdi,-0x18(%rbp)
+    
+```
 You can inspect register values using `x/gx $registername`.
 Suppose right now we are in function `main`, and we have the following values:
 ```
-%rbp   : 0x7fffffffea10   (this is where you start storing local variables)
-(%rbp) : 0x0000555555554720     
-%rsp   : 0x7fffffffe9f0
-(%rsp) : 0x00007fffffffeaf8
+>>> x/gx $rbp
+0x7fffffffe9f0: 0x00005555555547b0 (this is where the stack frame for main 'begins', bottom of the stack)  
+>>> x/gx $rsp
+0x7fffffffe990: 0x00007fffffffead8 (this is top of the stack)
 ```
 
-After calling `f1`, the next instruction is at `0x00005555555546f4`, so we need to go back 
-to that address (once `f1` is completed). Now, stepping into `f1`, we have
+After calling `f1`, the next instruction is at `0x000055555555477e`, and this is where we have to go back to
+once we finish `f1`. Let's step into 'f1'.
 ```
-%rbp   : 0x7fffffffea10       (has not changed)
-(%rbp) : 0x0000555555554720   (has not changed)
-%rsp   : 0x7fffffffe9e8
-(%rsp) : 0x00005555555546f4   (i.e. where we have to back after finishing f1)
+>>> x/gx $rbp
+0x7fffffffe9f0: 0x00005555555547b0
+>>> x/gx $rsp
+0x7fffffffe988: 0x000055555555477e
 ```
-
-First line is 
+Notice how we moved the stack pointer further down by 8 byte, and this time we put the return address there
+(by the way, this is technically part of the `main` function stack frame). 
+Now, to the next few lines:
 ```
-push %rbp
+   0x0000555555554697 <+0>:     push   %rbp
+   0x0000555555554698 <+1>:     mov    %rsp,%rbp
+   0x000055555555469b <+4>:     sub    $0x28,%rsp
 ```
-which does
+Remember that `push %rbp` is equivalent to `subq $8, %rsp` followed by `movq %rbp, (%rsp). Remember that
+`%rbp` is the bottom of `main`'s stack frame, so what we're doing is, we move the stack pointer again, and 
+put the value `%rbp` there 
 ```
-subq $8, %rsp
-movq %rbp, (%rsp)
+>>> x/gx $rbp
+0x7fffffffe9f0: 0x00005555555547b0
+>>> x/gx $rsp
+0x7fffffffe980: 0x00007fffffffe9f0
 ```
-
-so now we have
+then we move the `%rsp` to `%rbp`, so we overwrite the old `%rbp`, and this `%rsp` is now our %rbp` (so to speak), the 
+bottom of the stack for `f1`. 
 ```
-%rbp   : 0x7fffffffea10   (this is where you start storing local variables)
-(%rbp) : 0x0000555555554720      
-%rsp   : 0x7fffffffe9e0
-(%rsp) : 0x00007fffffffea10 (i.e. where we have to back after finishing f1)
-``` 
-
-Now, we have saved main's %rbp, so we can overwrite it, with f1's %rbp
-(i.e. where f1 local variables should start being stored)
+>>> x/gx $rbp
+0x7fffffffe980: 0x00007fffffffe9f0
+>>> x/gx $rsp
+0x7fffffffe980: 0x00007fffffffe9f0
 ```
-mov %rsp, %rbp
+Finally, we sub `$0x28` from `%rsp`, because I guess we need 40 bytes for all the local variables. 
 ```
-meaning we now have:
-```
-%rbp   : 0x7fffffffe9e0  
-(%rbp) : 0x00007fffffffea10   
-%rsp   : 0x7fffffffe9e0
-(%rsp) : 0x00007fffffffea10 
-```
-and finally move the stack pointer (%rsp) further down:
-```
-sub $0x18,%rsp
-```
-(apparently we need 24 bytes) 
-
-What we have now:
-```
-%rbp   : 0x7fffffffe9e0  
-(%rbp) : 0x00007fffffffea10   
-%rsp   : 0x7fffffffe9c8
-(%rsp) : 0x0000000000f0b2ff (garbage)
+>>> x/gx $rbp
+0x7fffffffe980: 0x00007fffffffe9f0
+>>> x/gx $rsp
+0x7fffffffe958: 0x0000000000000000
 ```
 
-So, now we are in f1, we will just be doing f1 stuffs ... until we hit the end:
+Now, you can go further and see what happens with `f2` when it gets called, but this is going to take too long to write up, so
+give it a go yourself! What I'm going to do now is the following lines in `f1`:
 ```
-leaveq
+   0x00005555555546fb <+100>:   leaveq
+   0x00005555555546fc <+101>:   retq
 ```
-which equivalent to
+Before we get there, we have
 ```
-movq %rbp, %rsp
-popq %rbp
-    which is equivalent to  movq (%rsp), %rbp
-                            addq $8, %rsp
+>>> x/gx $rbp
+0x7fffffffe980: 0x00007fffffffe9f0
+>>> x/gx $rsp
+0x7fffffffe958: 0x00007fffffffe9e4
 ```
-BEFORE leaveq, we have
+Now, we finished with `f1`, so we have to restore main's `%rbp` and `%rsp`. After `leaveq`, we are left with
 ```
-%rbp   : 0x7fffffffe9e0  
-(%rbp) : 0x00007fffffffea10   
-%rsp   : 0x7fffffffe9c8
-(%rsp) : 0x0000000b00000011 (no idea what this is)
-```
-and AFTER leaveq, we have
-```
-%rbp   : 0x7fffffffea10  
-(%rbp) : 0x0000555555554720   
-%rsp   : 0x7fffffffe9e8
-(%rsp) : 0x00005555555546f4
+>>> x/gx $rbp
+0x7fffffffe9f0: 0x00005555555547b0
+>>> x/gx $rsp
+0x7fffffffe988: 0x000055555555477e
 ```

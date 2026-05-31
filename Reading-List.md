@@ -9,46 +9,46 @@ The second book is more for learning C and you do not need to go into that much 
 
 #### TLDR: Read B&O Chapter 1 and 3 and learn the basics of C
 
-### Week 1: Unit introduction, from Java to C
+### Unit introduction, from Java to C
 * B&O Chapter 1: Overview of the unit (about 20 pages)
 * K&R Chapters 1-4: Introduction to C, can be replaced by an online tutorial, [here is one that was posted on iLearn](https://www.cprogramming.com/tutorial/c-tutorial.html)
 
 Do not be intimidated by having to read 4 chapters of K&R since you should already understand most of the concept. For example, Chapter 3 of K&R is teaching you how to do if/else and while/for loops. 
 
-### Week 2: Pointers, memory allocation, I/O
+### Pointers, memory allocation, I/O
 * K&R Chapter 5-7: More advanced C concepts such as pointers, structs (precursor to classes) and input/output to command line. 
 
 You can read these chapters over the next couple of weeks and it should be very relevant to the first assignment.
 
-### Week 3: More pointers
+### More pointers
 * B&O Chapter 2: Integers and floating point numbers
 
-### Week 4: Bits, Bytes, Integers
+### Bits, Bytes, Integers
 * B&O Section 2.4
 * K&R Section 6.9
 
-### Week 5: Floating points, bit fields
+### Floating points, bit fields
 * B&O Chapter 3. Chapter 3 runs for about 150 pages, so it is going to be the reading for the next few weeks. Please correlate the week's topic with the relevant section in the textbook. 
 
 ####(2019 note: since the idea is for you to do some readings during the break, this is a good time to just read the whole of Chapter 3 which you can learn on your own)
 
-### Week 6: Compilation, linking, make and shell scripting
+### Compilation, linking, make and shell scripting
 * B&O Chapter 3
 
-### Week 7: Introduction to Assembly Language
+### Introduction to Assembly Language
 * B&O Chapter 3
 
-### Week 8: Conditional execution and procedure calls
+### Conditional execution and procedure calls
 * B&O Chapter 3
 
-### Week 9: Arrays and memory
+### Arrays and memory
 * B&O Chapter 3
 
-### Week 10: Buffer overflow, structs and union
+### Buffer overflow, structs and union
 * B&O Chapter 8, 10
 
-### Week 11: Memory
+### Memory
 * B&O Chapter 7, 12
 
-### Week 12: IO, Virtual memory, exceptional control flow
+### IO, Virtual memory, exceptional control flow
 * B&O Chapter 10
